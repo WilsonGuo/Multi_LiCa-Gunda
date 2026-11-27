@@ -1,5 +1,10 @@
+##### Multi_LiCa-Gunda 基于原版 Multi-LiCa 开发，面向 ROS 2 多激光雷达标定场景进行了流程整合和工程化增强。在保留 GICP、RANSAC 等核心标定能力的基础上，新增在线与 rosbag 离线标定、多场景数据包自动发现及顺序处理，并将标定流程划分为自动粗标、重复精标、跨场景融合和异常结果检查。系统支持多次结果的平移与旋转平均、低质量结果拦截、离群场景剔除，以及绝对输出路径配置。参数被拆分为公共、粗标、精标和验证配置，降低了使用与维护难度。标定完成后可自动更新验证外参，并通过 TF 和 RViz2 直接查看双雷达点云融合效果，无需手工复制结果。整体提升了标定的自动化程度、结果稳定性、可复现性和操作体验。
+  
+  -----
+
 <div align="center">
 
+  
 <h1>Multi - LiCa</h1>
 
 Multi - LiDAR-to-LiDAR calibration framework for ROS 2 and non-ROS applications
