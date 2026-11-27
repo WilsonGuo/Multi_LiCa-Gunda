@@ -1,0 +1,81 @@
+/**:
+  ros__parameters:
+    # 每个激光雷达用于标定的点云帧数。数量越多，鲁棒性可能越好
+    # 当该值大于 1 时，环境和激光雷达应保持静止。一般而言，动态条件下的标定效果会差很多
+    frame_count: 30
+    # 标定运行次数：粗标定设为 1；精标定可设为 3 或更多。
+    # 当该值大于 1 时，程序自动重复采集、标定，并只在最后输出平均结果。
+    runs_count: 1
+
+    # 启用后，自动寻找重叠区域最多的点云
+    # 此方法适用性更广，精度可能更高，但运行速度较慢
+    use_fitness_based_calibration: false
+
+    # 所有激光雷达的话题
+    lidar_topics: [/livox/lidar_192_168_1_183, /livox/lidar_192_168_1_145]
+    # TFMessage 的话题
+    tf_topic: /tf_static
+    visualize: false
+    # 从给定表格中读取相对于基座的变换，而不是从 TF 消息中读取
+    read_tf_from_table: true
+    table_degrees: true
+    # 激光雷达名称（ROS 中的 frame_id）及其 xyz 平移 [m]、rpy 旋转 [度/弧度] 表
+    # MID-360S（192.168.1.183，主雷达）
+    livox_frame_183: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    # MID-360（192.168.1.145，待标定雷达）
+    livox_frame_145:  [-0.1439070888877652, -0.21831997041571352, -0.1984470286409366, 3.3486381950568465, 43.06490988426162, -177.82229910620995]
+
+    read_pcds_from_file: false
+    # PCD 格式点云的路径。目录结构：<lidar_name>/<pcd>/<filename1><filename2>...
+    #（相对于 multi_lidar_calibrator.py 所在目录的路径）
+    # 从 PCD 文件读取点云时，必须在此文件中定义激光雷达变换
+    pcd_directory: /../data/pcds/
+
+    base_to_ground_z: 0.338 # 假定基座位于原点正上方
+
+    # 路径非空时，将标定得到的变换写入 URDF 文件
+    # 假定文件中的关节名称格式为 <lidar_name>_joint
+    # urdf_path: "/home/andrii/TUM/thesis/SensorCalibration/ros2_ws/src/edgar/edgar_state_publisher/urdf/edgar.description.states.urdf"
+
+    # 主激光雷达的 frame_id。首先以该雷达为基准标定其他激光雷达
+    target_frame_id: livox_frame_183
+    # 基座坐标系的 frame_id，最终所有激光雷达都相对于该坐标系完成标定
+    base_frame_id: rear_axle_center
+    # 为 true 时，将目标激光雷达的 z 和俯仰角标定到基座坐标系
+    calibrate_target: false
+    # 为 true 时，将所有激光雷达标定到基座坐标系，而不是标定到其他激光雷达
+    calibrate_to_base: false
+
+    # 标定结果保存在此处
+    output_dir: /home/wilson/ros2_ws/src/Multi_LiCa/output/
+    # GICP 算法参数
+    # 对应点对之间允许的最大距离
+    max_corresp_dist: 0.3
+    # 当适应度和 RMSE 的相对变化分别达到 rel_fitness 和 rel_rmse 阈值时，
+    # 或迭代次数超过 max_iterations 时，ICP 算法停止
+    rel_fitness: 0.0000001
+    rel_rmse: 0.0000001
+    max_iterations: 100
+    # 常量参数。改动过大可能导致结果变差
+    epsilon: 0.005
+    # 通过减少点数来加快 GICP，但可能会降低精度
+    # 对点云进行降采样的体素尺寸 [m]。使用 RANSAC 时强烈建议启用
+    # 该值大于 0.0 时启用
+    voxel_size: 0.05
+    # 从点云中移除地面可加快 GICP，但可能会降低精度
+    remove_ground_flag: false
+    # 适应度分数小于或等于该阈值的标定视为失败（重叠区域不足）
+    fitness_score_threshold: 0.2
+
+    # RANSAC 参数。RANSAC 用于将目标激光雷达标定到地平面，
+    # 或通过从点云中移除地平面来加快 GICP
+    # 被视为平面内点时，点到平面的最大距离
+    distance_threshold: 0.1
+    # 定义一个平面所使用的点数
+    ransac_n: 10
+    # RANSAC 迭代次数。数值越大，找到更优平面的概率越高
+    num_iterations: 2000
+    # 用于俯仰角标定的 RANSAC 体素尺寸
+    r_voxel_size: 0.1
+    # 为提高鲁棒性而重复运行 RANSAC 的次数
+    r_runs: 10

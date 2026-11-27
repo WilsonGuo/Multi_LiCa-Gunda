@@ -1,0 +1,45 @@
+bag_calibration:
+  # 根目录自身是bag时按单场景处理，否则自动读取一级子目录中的所有bag。
+  bag_directory: /home/wilson/ros2_ws/bags/calibration/
+  common_params_file: params_comm.yaml
+  # 粗标参数保存人工测量初值；程序会先自动粗标，不修改此文件。
+  init_params_file: params_init.yaml
+  # 精标文件只提供算法参数；粗标结果会通过ROS参数自动覆盖精标初值。
+  calibration_params_file: params_calib.yaml
+  # 成功生成最终平均外参后，自动更新RViz验证配置。
+  update_verify_params: true
+  verify_params_file: /home/wilson/ros2_ws/src/Multi_LiCa/config/params_verify.yaml
+
+  # auto使用自然排序后的第一个bag；也可填写具体的场景目录名。
+  initial_scene: auto
+  init_frame_count: 30
+  init_runs: 1
+  init_min_fitness: 0.2
+
+  # 粗标结果相对人工初值的最大允许修正。
+  init_max_translation_correction: 1.0
+  init_max_rotation_correction_deg: 60.0
+
+  frame_count: 30
+  runs_per_scene: 3
+  # 单个精标场景相对粗标结果的最大允许偏差。
+  calib_max_translation_from_init: 0.5
+  calib_max_rotation_from_init_deg: 30.0
+
+  # 至少有3个成功场景时，自动剔除偏离初步均值过大的场景。
+  reject_outliers: true
+  outlier_translation_threshold: 0.25
+  outlier_rotation_threshold_deg: 10.0
+
+  playback_rate: 1.0
+  startup_delay: 2.0
+  scene_timeout: 300.0
+  # false：任一场景失败立即停止；true：跳过失败场景并汇总成功结果。
+  continue_on_scene_failure: false
+
+  topics:
+    - /livox/lidar_192_168_1_183
+    - /livox/lidar_192_168_1_145
+
+  output_dir: /home/wilson/ros2_ws/src/Multi_LiCa/output/bag_calibration/
+  results_file: results_bag_calibration.txt

@@ -1,0 +1,8 @@
+verification:
+  # 标定结果方向：child_frame_id -> parent_frame_id。
+  parent_frame_id: livox_frame_183
+  child_frame_id: livox_frame_145
+
+  # rosbag标定成功后会自动写入最终平均外参；也可手工修改。
+  # 格式：[x(m), y(m), z(m), roll(°), pitch(°), yaw(°)]。
+  transform: [-0.16519411,-0.18034687,-0.119961335,1.16564773008,44.0774220059,-178.445200469]

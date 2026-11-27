@@ -1,0 +1,47 @@
+/**:
+  ros__parameters:
+    # ==================== 公共输入参数 ====================
+    # 每台雷达参与一次标定的点云帧数；采集期间雷达和环境必须静止。
+    frame_count: 30
+
+    # 两路雷达点云 Topic。
+    lidar_topics:
+      - /livox/lidar_192_168_1_183
+      - /livox/lidar_192_168_1_145
+
+    tf_topic: /tf_static
+    visualize: false
+    read_tf_from_table: true
+    table_degrees: true
+    read_pcds_from_file: false
+    pcd_directory: /../data/pcds/
+
+    # 主雷达及基座设置。
+    target_frame_id: livox_frame_183
+    base_frame_id: rear_axle_center
+    calibrate_target: false
+    calibrate_to_base: false
+    base_to_ground_z: 0.338
+
+    # 自动寻找最佳重叠关系。双雷达且初值可靠时通常保持 false。
+    use_fitness_based_calibration: false
+
+    # ==================== 公共输出参数 ====================
+    output_dir: /home/wilson/ros2_ws/src/Multi_LiCa/output/
+
+    # ==================== GICP 公共参数 ====================
+    rel_fitness: 0.0000001
+    rel_rmse: 0.0000001
+    max_iterations: 100
+    epsilon: 0.005
+    voxel_size: 0.05
+    remove_ground_flag: false
+    fitness_score_threshold: 0.2
+
+    # ==================== RANSAC 公共参数 ====================
+    distance_threshold: 0.1
+    ransac_n: 10
+    num_iterations: 2000
+    r_voxel_size: 0.1
+    r_runs: 10
+
